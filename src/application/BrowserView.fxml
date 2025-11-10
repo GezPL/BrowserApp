@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="application.BrowserController">
+
+    <top>
+        <VBox spacing="10">
+            <HBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="0" left="10"/>
+                </padding>
+
+                <ComboBox fx:id="methodBox" prefWidth="100"/>
+                <TextField fx:id="urlField"
+                           HBox.hgrow="ALWAYS"
+                           promptText="Nhập URL (vd: https://example.com)"/>
+                <Button text="Send" onAction="#onSend"/>
+				<Button text="Save Page" onAction="#onSavePage"/>
+                
+            </HBox>
+
+            <Label text="Request Body (chỉ dùng cho POST)"
+                   style="-fx-font-weight: bold; -fx-padding: 0 0 0 10;"/>
+
+            <TextArea fx:id="bodyArea"
+                      promptText="Nhập dữ liệu JSON hoặc form-data..."
+                      prefRowCount="4"
+                      wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabPane">
+            <Tab text="Response" closable="false">
+                <TextArea fx:id="responseArea"
+                          wrapText="true"
+                          editable="false"
+                          prefHeight="400"/>
+            </Tab>
+            <Tab text="Web View" closable="false">
+                <WebView fx:id="webView" prefHeight="400"/>
+            </Tab>
+        </TabPane>
+    </center>
+
+</BorderPane>
